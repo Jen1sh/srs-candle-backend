@@ -59,7 +59,7 @@ Run a single unit test: `npx jest -- <path>`.
 | Package | Modules | Location |
 |---|---|---|
 | `apps/user-api` | `user/` (CRUD at `/users`), `AppModule` | app-specific |
-| `libs/lib` (`y/lib`) | `auth/` (register + login, no JWT yet), `common/` (exceptionFactory, ValidationException) | shared across apps |
+| `libs/lib` (`y/lib`) | `auth/` (register + login, JWT, guards, decorators), `common/` (exceptionFactory, ValidationException) | shared across apps |
 
 Admin API is a scaffold only. No Products, Orders, Cart modules exist yet.
 
@@ -69,4 +69,6 @@ Requires `.env`:
 ```
 MONGODB_URI=mongodb://localhost:27017/srs_candle
 PORT=8000
+JWT_SECRET=your-secret-key-change-in-production
+JWT_EXPIRES_IN=7d
 ```

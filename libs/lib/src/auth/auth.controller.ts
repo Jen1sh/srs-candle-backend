@@ -11,7 +11,9 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  async register(@Body() registerDto: RegisterDto): Promise<User> {
+  async register(
+    @Body() registerDto: RegisterDto,
+  ): Promise<{ user: User; token: string }> {
     return await this.authService.register(registerDto);
   }
 
@@ -19,7 +21,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async login(
     @Body() loginDto: LoginDto,
-  ): Promise<{ user: User; message: string }> {
+  ): Promise<{ user: User; token: string; message: string }> {
     return await this.authService.login(loginDto);
   }
 }
