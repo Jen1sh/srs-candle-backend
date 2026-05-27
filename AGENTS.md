@@ -7,7 +7,7 @@ NestJS monorepo (`nest-cli.json`). Two apps + one lib:
 | Path | Purpose | Entry | Port |
 |---|---|---|---|
 | `apps/user-api/` | Customer API (Swagger `/api/docs`) | `main.ts` | `PORT` from `.env` (default 8000) |
-| `apps/admin-api/` | Admin API (bare scaffold) | `main.ts` | 3000 (hardcoded) |
+| `apps/admin-api/` | Admin API (Swagger `/api/docs`) | `main.ts` | `PORT` from `.env` (default 3000) |
 | `libs/lib/` | Shared library | `index.ts` | — |
 
 Path alias: `y/lib` → `libs/lib/src` (tsconfig + jest `moduleNameMapper`).
@@ -59,16 +59,18 @@ Run a single unit test: `npx jest -- <path>`.
 | Package | Modules | Location |
 |---|---|---|
 | `apps/user-api` | `user/` (CRUD at `/users`), `AppModule` | app-specific |
+| `apps/admin-api` | `product-size/` (CRUD at `/product-sizes`, admin-only), `AdminApiModule` | app-specific |
 | `libs/lib` (`y/lib`) | `auth/` (register + login, JWT, guards, decorators), `common/` (exceptionFactory, ValidationException) | shared across apps |
 
-Admin API is a scaffold only. No Products, Orders, Cart modules exist yet.
+No Products, Orders, Cart modules exist yet.
 
 ## Environment
 
 Requires `.env`:
 ```
 MONGODB_URI=mongodb://localhost:27017/srs_candle
-PORT=8000
+PORT=8000          # user-api
+ADMIN_PORT=8001    # admin-api
 JWT_SECRET=your-secret-key-change-in-production
 JWT_EXPIRES_IN=7d
 ```
