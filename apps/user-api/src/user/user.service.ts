@@ -4,7 +4,7 @@ import { Model } from 'mongoose';
 import { User } from './schemas/user.schema';
 import { CreateUserDto } from './dtos/create-user.dto';
 import * as bcrypt from 'bcrypt';
-import { ValidationException } from '../common/exceptions/validation.exception';
+import { ValidationException } from 'y/lib/common/exceptions/validation.exception';
 
 @Injectable()
 export class UserService {

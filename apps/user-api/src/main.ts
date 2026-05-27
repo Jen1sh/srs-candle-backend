@@ -4,7 +4,7 @@ import { ValidationPipe, BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-import { exceptionFactory } from './common/utils/exception-factory.util';
+import { exceptionFactory } from 'y/lib/common/utils/exception-factory.util';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

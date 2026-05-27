@@ -1,9 +1,9 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { UserService } from '../user/user.service';
+import { UserService } from '../../../../apps/user-api/src/user/user.service';
 import { LoginDto } from './dtos/login.dto';
 import { RegisterDto } from './dtos/register.dto';
 import * as bcrypt from 'bcrypt';
-import { User } from '../user/schemas/user.schema';
+import { User } from '../../../../apps/user-api/src/user/schemas/user.schema';
 
 @Injectable()
 export class AuthService {
@@ -28,7 +28,6 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    // Remove password from response
     const userObject = user.toObject();
     delete userObject.password;
 
