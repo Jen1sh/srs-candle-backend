@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dtos/create-user.dto';
 import { User } from './schemas/user.schema';
@@ -33,10 +25,7 @@ export class UserController {
   }
 
   @Patch(':id')
-  async update(
-    @Param('id') id: string,
-    @Body() updateUserDto: any,
-  ): Promise<User> {
+  async update(@Param('id') id: string, @Body() updateUserDto: any): Promise<User> {
     return await this.userService.update(id, updateUserDto);
   }
 

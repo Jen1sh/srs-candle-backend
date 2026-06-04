@@ -10,9 +10,7 @@ export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   @Get()
-  async findAll(
-    @Query() query: ProductQueryDto,
-  ): Promise<{
+  async findAll(@Query() query: ProductQueryDto): Promise<{
     data: Product[];
     total: number;
     page: number;
@@ -23,7 +21,7 @@ export class ProductController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string): Promise<Product> {
+  async findOne(@Param('id') id: string) {
     return await this.productService.findOne(id);
   }
 }

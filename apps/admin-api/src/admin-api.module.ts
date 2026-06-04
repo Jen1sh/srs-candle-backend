@@ -6,6 +6,7 @@ import { AdminApiController } from './admin-api.controller';
 import { AdminApiService } from './admin-api.service';
 import { ProductSizeModule } from './product-size/product-size.module';
 import { AdminProductModule } from './product/product.module';
+import { AdminProductVariantModule } from './product-variant/product-variant.module';
 
 @Module({
   imports: [
@@ -16,15 +17,14 @@ import { AdminProductModule } from './product/product.module';
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        uri:
-          configService.get<string>('MONGODB_URI') ||
-          'mongodb://localhost:27017/srs_candle',
+        uri: configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/srs_candle',
       }),
       inject: [ConfigService],
     }),
     AuthModule,
     ProductSizeModule,
     AdminProductModule,
+    AdminProductVariantModule,
   ],
   controllers: [AdminApiController],
   providers: [AdminApiService],

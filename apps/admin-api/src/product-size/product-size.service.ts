@@ -40,9 +40,7 @@ export class ProductSizeService {
     const abbreviation = dto.abbreviation ?? existing.abbreviation;
     await this.throwIfDuplicate(name, abbreviation, id);
 
-    const updated = await this.productSizeModel
-      .findByIdAndUpdate(id, dto, { new: true })
-      .exec();
+    const updated = await this.productSizeModel.findByIdAndUpdate(id, dto, { new: true }).exec();
     return updated!;
   }
 

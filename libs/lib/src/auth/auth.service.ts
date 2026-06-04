@@ -13,17 +13,13 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async register(
-    registerDto: RegisterDto,
-  ): Promise<{ user: User; token: string }> {
+  async register(registerDto: RegisterDto): Promise<{ user: User; token: string }> {
     const user = await this.userService.create(registerDto);
     const token = this.generateToken(user);
     return { user, token };
   }
 
-  async login(
-    loginDto: LoginDto,
-  ): Promise<{ user: User; token: string; message: string }> {
+  async login(loginDto: LoginDto): Promise<{ user: User; token: string; message: string }> {
     const { email, password } = loginDto;
 
     const user = await this.userService.findByEmail(email);

@@ -1,13 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from 'y/lib/auth/guards/jwt-auth.guard';
 import { RolesGuard } from 'y/lib/auth/guards/roles.guard';
@@ -41,10 +32,7 @@ export class ProductSizeController {
   }
 
   @Patch(':id')
-  async update(
-    @Param('id') id: string,
-    @Body() dto: UpdateProductSizeDto,
-  ): Promise<ProductSize> {
+  async update(@Param('id') id: string, @Body() dto: UpdateProductSizeDto): Promise<ProductSize> {
     return await this.productSizeService.update(id, dto);
   }
 

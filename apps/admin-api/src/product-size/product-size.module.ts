@@ -7,9 +7,7 @@ import { ProductSize, ProductSizeSchema } from './schemas/product-size.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([
-      { name: ProductSize.name, schema: ProductSizeSchema },
-    ]),
+    MongooseModule.forFeature([{ name: ProductSize.name, schema: ProductSizeSchema }]),
     AuthModule,
   ],
   controllers: [ProductSizeController],
