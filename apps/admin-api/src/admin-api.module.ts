@@ -5,6 +5,7 @@ import { AuthModule } from 'y/lib/auth/auth.module';
 import { AdminApiController } from './admin-api.controller';
 import { AdminApiService } from './admin-api.service';
 import { ProductSizeModule } from './product-size/product-size.module';
+import { AdminProductModule } from './product/product.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { ProductSizeModule } from './product-size/product-size.module';
     }),
     AuthModule,
     ProductSizeModule,
+    AdminProductModule,
   ],
   controllers: [AdminApiController],
   providers: [AdminApiService],

@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 
 import { UserModule } from './user/user.module';
 import { AuthModule } from 'y/lib/auth/auth.module';
+import { UserProductModule } from './product/product.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { AuthModule } from 'y/lib/auth/auth.module';
     }),
     UserModule,
     AuthModule,
+    UserProductModule,
   ],
   controllers: [AppController],
   providers: [AppService],

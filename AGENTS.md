@@ -58,11 +58,9 @@ Run a single unit test: `npx jest -- <path>`.
 
 | Package | Modules | Location |
 |---|---|---|
-| `apps/user-api` | `user/` (CRUD at `/users`), `AppModule` | app-specific |
-| `apps/admin-api` | `product-size/` (CRUD at `/product-sizes`, admin-only), `AdminApiModule` | app-specific |
-| `libs/lib` (`y/lib`) | `auth/` (register + login, JWT, guards, decorators), `common/` (exceptionFactory, ValidationException) | shared across apps |
-
-No Products, Orders, Cart modules exist yet.
+| `apps/user-api` | `user/` (CRUD at `/users`), `UserProductModule` (public GET `/products`), `AppModule` | app-specific |
+| `apps/admin-api` | `product-size/` (CRUD at `/product-sizes`, admin-only), `AdminProductModule` (CRUD at `/products`, admin-only), `AdminApiModule` | app-specific |
+| `libs/lib` (`y/lib`) | `auth/` (register + login, JWT, guards, decorators), `common/` (exceptionFactory, ValidationException), `product/` (service + schema shared across apps) | shared across apps |
 
 ## Environment
 
