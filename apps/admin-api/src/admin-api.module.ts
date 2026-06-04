@@ -7,6 +7,7 @@ import { AdminApiService } from './admin-api.service';
 import { ProductSizeModule } from './product-size/product-size.module';
 import { AdminProductModule } from './product/product.module';
 import { AdminProductVariantModule } from './product-variant/product-variant.module';
+import { AdminOrderModule } from './order/order.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { AdminProductVariantModule } from './product-variant/product-variant.mod
     ProductSizeModule,
     AdminProductModule,
     AdminProductVariantModule,
+    AdminOrderModule,
   ],
   controllers: [AdminApiController],
   providers: [AdminApiService],

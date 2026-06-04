@@ -9,3 +9,6 @@ export * from './product/product.module';
 export * from './product/product.service';
 export * from './product-variant/product-variant.module';
 export * from './product-variant/product-variant.service';
+export * from './payment/payment.module';
+export * from './order/order.module';
+export * from './order/order.service';
